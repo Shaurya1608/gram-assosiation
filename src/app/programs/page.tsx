@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import SiteNavbar from "@/components/SiteNavbar";
 
 type ProgramCategory =
   | "All Programs"
@@ -191,16 +192,6 @@ export default function ProgramsPage() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProgramCategory>("All Programs");
   const [activeProgram, setActiveProgram] = useState<ProgramItem | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const filteredPrograms = useMemo(() => {
     if (selectedCategory === "All Programs") return PROGRAMS;
@@ -209,170 +200,7 @@ export default function ProgramsPage() {
 
   return (
     <div className="w-full min-h-screen bg-[#F8FAF6] text-[#1B2418] flex flex-col antialiased selection:bg-[#A9B689]/30 selection:text-[#1F2B1A]">
-      {/* ============================================================ */}
-      {/* 1. FULL SITE STANDARD NAVBAR                                 */}
-      {/* ============================================================ */}
-      <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-          isScrolled
-            ? "bg-[#F8FAF6]/95 backdrop-blur-md border-[#1F2B1A]/10 shadow-xs py-2.5 sm:py-3"
-            : "bg-[#F8FAF6]/90 backdrop-blur-sm border-[#1F2B1A]/6 py-3.5 sm:py-4"
-        } px-4 sm:px-8 md:px-12 lg:px-16`}
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          {/* Left Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-wide">
-            <Link
-              href="/"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Home
-            </Link>
-            <Link
-              href="/about-us"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              About Us
-            </Link>
-            <Link
-              href="/#focus-areas"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Focus Areas
-            </Link>
-
-            {/* Active Current Page Indicator */}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF4E8] text-[#1F2B1A] font-semibold text-xs border border-[#A9B689]/50">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#526639]" />
-              <span>Our Programs</span>
-            </span>
-
-            <Link
-              href="/#impact"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Impact
-            </Link>
-            <Link
-              href="/water-ride"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Water Ride
-            </Link>
-          </nav>
-
-          {/* Center: Brand Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group cursor-pointer transition-transform hover:scale-102"
-          >
-            <Image
-              src="/images/gram-logo.png"
-              alt="GRAM Association"
-              width={140}
-              height={46}
-              priority
-              className="h-7 sm:h-8 w-auto object-contain"
-            />
-          </Link>
-
-          {/* Right Navigation & Actions (Desktop) */}
-          <div className="hidden lg:flex items-center gap-5">
-            <Link
-              href="/water-ride"
-              className="text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Expedition Map
-            </Link>
-            <Link
-              href="/#contact"
-              className="text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/#contact"
-              className="rounded-full px-5 py-2 text-[11px] font-bold tracking-wider uppercase transition-all duration-200 hover:scale-102 active:scale-98 cursor-pointer bg-[#2E3D27] hover:bg-[#1F2B1A] text-[#F8FAF6]"
-            >
-              Get In Touch
-            </Link>
-          </div>
-
-          {/* Mobile Actions & Hamburger */}
-          <div className="lg:hidden flex items-center gap-2">
-            <Link
-              href="/#contact"
-              className="rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-wider uppercase bg-[#2E3D27] text-white"
-            >
-              Contact
-            </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-8 h-8 rounded-full border border-[#1F2B1A]/15 bg-[#EFF4E8] text-[#1F2B1A] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-16 left-3 right-3 z-50 p-5 rounded-2xl bg-[#1F2B1A] text-white shadow-2xl border border-white/15 flex flex-col gap-3 text-center">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-semibold py-1.5 text-white/90 hover:text-white"
-          >
-            Home
-          </Link>
-          <Link
-            href="/about-us"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            About Us
-          </Link>
-          <span className="text-sm font-bold py-1.5 text-[#A9B689]">Our Programs</span>
-          <Link
-            href="/#focus-areas"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Our Focus Areas
-          </Link>
-          <Link
-            href="/#impact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Lasting Impact
-          </Link>
-          <Link
-            href="/water-ride"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            The Water Ride
-          </Link>
-          <Link
-            href="/#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 py-2.5 rounded-full bg-[#A9B689] text-[#1F2B1A] font-bold text-xs uppercase tracking-wider"
-          >
-            Get In Touch
-          </Link>
-        </div>
-      )}
+      <SiteNavbar activePage="programs" />
 
       {/* ============================================================ */}
       {/* 2. EDITORIAL HERO & CATEGORY FILTER BAR                      */}
@@ -384,7 +212,7 @@ export default function ProgramsPage() {
             <span>Our Programs</span>
           </span>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1F2B1A] leading-[1.1]">
+          <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-light tracking-[-0.025em] text-[#1F2B1A] leading-[1.1]">
             Making a Lasting Impact
           </h1>
 
@@ -402,7 +230,7 @@ export default function ProgramsPage() {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#1F2B1A] text-white shadow-sm"
+                      ? "bg-[#153D26] text-white shadow-sm"
                       : "bg-white text-[#42503B] hover:bg-[#EFF4E8] border border-[#1F2B1A]/12"
                   }`}
                 >
@@ -424,7 +252,7 @@ export default function ProgramsPage() {
               <article
                 key={program.id}
                 onClick={() => setActiveProgram(program)}
-                className="rounded-3xl bg-white border border-[#1F2B1A]/10 hover:border-[#829461]/55 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col cursor-pointer group"
+                className="bg-white border border-[#1F2B1A]/12 hover:border-[#153D26]/45 overflow-hidden shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col cursor-pointer group"
               >
                 {/* Image Header */}
                 <div className="relative w-full aspect-[16/10] bg-[#EFF4E8] overflow-hidden">
@@ -449,7 +277,7 @@ export default function ProgramsPage() {
                       <span>{program.location}</span>
                       <span>{program.year}</span>
                     </div>
-                    <h2 className="font-serif font-bold text-lg text-[#1F2B1A] leading-snug group-hover:text-[#2E3D27]">
+                    <h2 className="font-sans font-medium text-lg text-[#151D1A] leading-snug group-hover:text-[#153D26] transition-colors">
                       {program.title}
                     </h2>
                     <p className="text-xs sm:text-[13px] text-[#5C6B55] leading-relaxed line-clamp-3">
@@ -458,7 +286,7 @@ export default function ProgramsPage() {
                   </div>
 
                   <div className="pt-3 border-t border-[#1F2B1A]/8 flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-wider uppercase text-[#2E3D27] group-hover:text-[#526639] inline-flex items-center gap-1.5">
+                    <span className="text-xs font-bold tracking-wider uppercase text-[#153D26] group-hover:text-[#1F2B1A] inline-flex items-center gap-1.5">
                       <span>Learn More</span>
                       <span className="transition-transform group-hover:translate-x-0.5">→</span>
                     </span>
@@ -482,7 +310,7 @@ export default function ProgramsPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl rounded-3xl bg-white overflow-hidden shadow-2xl border border-[#1F2B1A]/15 flex flex-col max-h-[90vh]"
+            className="relative w-full max-w-2xl bg-white overflow-hidden shadow-2xl border border-[#1F2B1A]/15 flex flex-col max-h-[90vh] animate-gram-modal-enter"
           >
             <button
               onClick={() => setActiveProgram(null)}
@@ -511,24 +339,24 @@ export default function ProgramsPage() {
             </div>
 
             <div className="p-6 sm:p-8 overflow-y-auto flex flex-col gap-4">
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2B1A] leading-snug">
+              <h3 className="font-sans text-xl sm:text-2xl font-light text-[#151D1A] leading-snug tracking-tight">
                 {activeProgram.title}
               </h3>
               <p className="text-sm sm:text-[15px] text-[#42503B] leading-relaxed">
                 {activeProgram.details}
               </p>
-              <div className="p-4 rounded-2xl bg-[#EFF4E8] border border-[#A9B689]/40 flex items-center justify-between gap-3 mt-1">
+              <div className="p-4 bg-[#EFF4E8] border border-[#A9B689]/40 flex items-center justify-between gap-3 mt-1">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#6C7D51]">
                     Key Outcome
                   </span>
-                  <p className="font-serif font-bold text-sm sm:text-base text-[#1F2B1A]">
+                  <p className="font-sans font-medium text-sm sm:text-base text-[#1F2B1A]">
                     {activeProgram.impact}
                   </p>
                 </div>
                 <Link
                   href="/#contact"
-                  className="shrink-0 px-4 py-2 rounded-full bg-[#2E3D27] hover:bg-[#1F2B1A] text-white text-[11px] font-bold uppercase tracking-wider"
+                  className="shrink-0 px-4 py-2 rounded-full bg-[#153D26] hover:bg-[#1F2B1A] text-white text-[11px] font-bold uppercase tracking-wider transition-all shadow-xs"
                 >
                   Partner With Us
                 </Link>
@@ -541,7 +369,7 @@ export default function ProgramsPage() {
       {/* ============================================================ */}
       {/* 5. COMPLETE STANDARD FOOTER                                  */}
       {/* ============================================================ */}
-      <footer className="w-full bg-[#1F2B1A] text-white py-12 px-6 sm:px-10 md:px-14 border-t border-white/10 mt-auto">
+      <footer className="w-full bg-[#153D26] text-white py-12 px-6 sm:px-10 md:px-14 border-t border-white/10 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-white/10 pb-8">
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
             <Image

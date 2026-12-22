@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import SiteNavbar from "@/components/SiteNavbar";
 
 const TEAM_BASE =
   "/images/GRAM_photos -20261121T180535Z-1-001/GRAM_photos/Photos/Team Photos Passport";
@@ -22,54 +23,18 @@ const TEAM_MEMBERS: {
   },
   {
     name: "Arunima",
-    role: "Chief Executive Officer - Implementation, Strategy & Advocacy",
+    role: "Senior Consultant",
     file: "Chief Executive Officer - Implementation, Strategy & Advocacy .jpg",
   },
   {
     name: "Vikas",
-    role: "Senior Consultant - Organisational Development",
+    role: "Senior Consultant",
     file: "Vikas Shukla - Senior Consultant - Organisational Development.jpeg",
   },
   {
     name: "Samrat",
-    role: "Consultant - Program Design",
+    role: "Senior Consultant",
     file: "Rao Samrat – Consultant – Program Design & Community Development.jpeg",
-  },
-  {
-    name: "Karthik",
-    role: "Technical Consultant - Environmental & Water Management",
-    file: "Karthick Sakthivel- Technical Consultant – Environmental & Water Resource Management .jpg",
-    objectPosition: "object-[50%_38%]",
-  },
-  {
-    name: "Anmol",
-    role: "Policy Research Associate",
-    file: "Policy Research Associate - Public Policy Analysis.png",
-  },
-  {
-    name: "Arsh",
-    role: "Architect - Sustainable Design & Planning",
-    file: "Arsh Saluja - Architect - Sustainable Design & Planning .jpeg",
-  },
-  {
-    name: "Pratyasha",
-    role: "Senior Technical Consultant – Geoenvironmental Engineering & Environmental Impact",
-    file: "Dr. Pratyasha Singh- Senior Technical Consultant – Geoenvironmental Engineering & Sustainable Solutions .png",
-  },
-  {
-    name: "Yuvraj",
-    role: "Project Coordinator - Community Tourism & Sustainable Livelihoods",
-    file: "Yuvraj Seth- Project Coordinator – Community Tourism & Sustainable Livelihoods .jpeg",
-  },
-  {
-    name: "Rudraksh",
-    role: "Program Associate - Field & Community Support",
-    file: "Rudraksh Singh Deo- Program Associate – Field & Community Support .jpeg",
-  },
-  {
-    name: "Roshan",
-    role: "Program Associate - Field & Community Support",
-    file: "Roshan Kumar- Program Associate - Field & Community Support .jpg",
   },
   {
     name: "Devesh",
@@ -85,15 +50,6 @@ const TEAM_MEMBERS: {
     name: "Ankita",
     role: "Legal Advisor - Legal Compliance",
     file: "Ankita- Legal Advisor - Legal Compliance.jpeg",
-  },
-  {
-    name: "Paritosh",
-    role: "Communications & Social Media Specialist",
-  },
-  {
-    name: "Archit",
-    role: "Volunteer - Field Operation and Community Outreach",
-    file: "Archit- Volunteer – Field Operations & Community Outreach .jpg",
   },
 ];
 
@@ -121,191 +77,9 @@ const ADVISORS: { name: string; role: string; file: string }[] = [
 ];
 
 export default function AboutUsPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <div className="w-full min-h-screen bg-[#F8FAF6] text-[#1B2418] flex flex-col antialiased selection:bg-[#A9B689]/30 selection:text-[#1F2B1A]">
-      {/* ============================================================ */}
-      {/* 1. FULL SITE STANDARD NAVBAR                                 */}
-      {/* ============================================================ */}
-      <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-          isScrolled
-            ? "bg-[#F8FAF6]/95 backdrop-blur-md border-[#1F2B1A]/10 shadow-xs py-2.5 sm:py-3"
-            : "bg-[#F8FAF6]/90 backdrop-blur-sm border-[#1F2B1A]/6 py-3.5 sm:py-4"
-        } px-4 sm:px-8 md:px-12 lg:px-16`}
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          {/* Left Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-wide">
-            <Link
-              href="/"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Home
-            </Link>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF4E8] text-[#1F2B1A] font-semibold text-xs border border-[#A9B689]/50">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#526639]" />
-              <span>About Us</span>
-            </span>
-            <Link
-              href="/#focus-areas"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Focus Areas
-            </Link>
-            <Link
-              href="/programs"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Programs
-            </Link>
-            <Link
-              href="/#impact"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Impact
-            </Link>
-            <Link
-              href="/water-ride"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Water Ride
-            </Link>
-          </nav>
-
-          {/* Center: Brand Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group cursor-pointer transition-transform hover:scale-102"
-          >
-            <Image
-              src="/images/gram-logo.png"
-              alt="GRAM Association"
-              width={140}
-              height={46}
-              priority
-              className="h-7 sm:h-8 w-auto object-contain"
-            />
-          </Link>
-
-          {/* Right Navigation & Actions (Desktop) */}
-          <div className="hidden lg:flex items-center gap-5">
-            <button
-              onClick={() => scrollToSection("our-logo")}
-              className="text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Our Logo
-            </button>
-            <button
-              onClick={() => scrollToSection("our-team")}
-              className="text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Team
-            </button>
-            <button
-              onClick={() => scrollToSection("our-advisors")}
-              className="text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Advisors
-            </button>
-            <Link
-              href="/#contact"
-              className="rounded-full px-5 py-2 text-[11px] font-bold tracking-wider uppercase transition-all duration-200 hover:scale-102 active:scale-98 cursor-pointer bg-[#2E3D27] hover:bg-[#1F2B1A] text-[#F8FAF6]"
-            >
-              Get In Touch
-            </Link>
-          </div>
-
-          {/* Mobile Actions & Hamburger */}
-          <div className="lg:hidden flex items-center gap-2">
-            <Link
-              href="/#contact"
-              className="rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-wider uppercase bg-[#2E3D27] text-white"
-            >
-              Contact
-            </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-8 h-8 rounded-full border border-[#1F2B1A]/15 bg-[#EFF4E8] text-[#1F2B1A] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-16 left-3 right-3 z-50 p-5 rounded-2xl bg-[#1F2B1A] text-white shadow-2xl border border-white/15 flex flex-col gap-3 text-center">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-semibold py-1.5 text-white/90 hover:text-white"
-          >
-            Home
-          </Link>
-          <span className="text-sm font-bold py-1.5 text-[#A9B689]">About Us</span>
-          <button
-            onClick={() => scrollToSection("our-logo")}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            About GRAM Logo
-          </button>
-          <button
-            onClick={() => scrollToSection("our-team")}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Our Team
-          </button>
-          <button
-            onClick={() => scrollToSection("our-advisors")}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Our Advisors
-          </button>
-          <Link
-            href="/water-ride"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            The Water Ride
-          </Link>
-          <Link
-            href="/#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 py-2.5 rounded-full bg-[#A9B689] text-[#1F2B1A] font-bold text-xs uppercase tracking-wider"
-          >
-            Get In Touch
-          </Link>
-        </div>
-      )}
+      <SiteNavbar activePage="about" />
 
       {/* ============================================================ */}
       {/* 2. OUR STORY — PART 1 (Founder's Journey & Tilonia)          */}
@@ -317,7 +91,7 @@ export default function AboutUsPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6C7D51]">
               About Us · Est. 2019
             </span>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1F2B1A] leading-[1.08]">
+            <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-light tracking-[-0.025em] text-[#1F2B1A] leading-[1.08]">
               Our Story
             </h1>
           </div>
@@ -342,7 +116,7 @@ export default function AboutUsPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/10 shadow-sm aspect-[4/3]">
+              <div className="relative overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/10 shadow-sm aspect-[4/3]">
                 <Image
                   src="/images/drive-download-20261110T180217Z-1-001/Fellowship 1.JPG"
                   alt="Community desilting and water conservation work in Tilonia, Rajasthan"
@@ -361,7 +135,7 @@ export default function AboutUsPage() {
           {/* Story Block 2: Image + Holistic Evolution */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="relative rounded-2xl overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/10 shadow-sm aspect-[4/3]">
+              <div className="relative overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/10 shadow-sm aspect-[4/3]">
                 <Image
                   src="/images/drive-download-20261110T180217Z-1-001/Fellowship.JPG"
                   alt="Founder Shashank with village elders beside a community water body"
@@ -373,7 +147,7 @@ export default function AboutUsPage() {
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-5 text-[15px] sm:text-base text-[#42503B] leading-[1.75]">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2B1A] tracking-tight leading-snug">
+              <h2 className="font-sans text-2xl sm:text-3xl font-light text-[#1F2B1A] tracking-[-0.02em] leading-snug">
                 A Cross-Cutting Tapestry of Community Well-Being
               </h2>
               <p>
@@ -397,7 +171,7 @@ export default function AboutUsPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left: Clean Architectural Logo Canvas */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-[#F8FAF6] p-8 sm:p-10 ring-1 ring-[#1F2B1A]/8 flex flex-col items-center gap-8">
+            <div className="bg-[#F8FAF6] p-8 sm:p-10 ring-1 ring-[#1F2B1A]/8 flex flex-col items-center gap-8">
               {/* Unified Emblem */}
               <div className="py-2 flex flex-col items-center gap-3">
                 <Image
@@ -466,7 +240,7 @@ export default function AboutUsPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6C7D51]">
               About GRAM Logo
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F2B1A] tracking-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl font-light text-[#1F2B1A] tracking-[-0.02em]">
               GRAM Association Logo
             </h2>
             <p className="text-[15px] sm:text-base text-[#42503B] leading-[1.75]">
@@ -477,57 +251,98 @@ export default function AboutUsPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 4. OUR TEAM (Clean Borderless Portrait Grid)                 */}
+      {/* 4. OUR TEAM (Minimal Institutional Leadership + Roster)      */}
       {/* ============================================================ */}
       <section
         id="our-team"
         className="w-full scroll-mt-20 bg-[#F8FAF6] py-16 sm:py-24 px-4 sm:px-8 md:px-12 lg:px-16"
       >
-        <div className="max-w-7xl mx-auto flex flex-col gap-12">
+        <div className="max-w-7xl mx-auto flex flex-col gap-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#1F2B1A]/10">
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6C7D51]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#526639]">
                 Our Team
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F2B1A] tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-4xl font-light text-[#151D1A] tracking-[-0.02em]">
                 The People Behind GRAM
               </h2>
             </div>
-            <p className="text-sm text-[#5C6B55] max-w-md">
+            <p className="text-sm font-light text-[#5C6B55] max-w-md">
               A multidisciplinary collective of field organizers, engineers, policy researchers, and community builders.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-            {TEAM_MEMBERS.map((member) => (
-              <article key={member.name} className="flex flex-col gap-3.5 group">
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/8">
-                  {member.file ? (
-                    <Image
-                      src={encodeURI(`${TEAM_BASE}/${member.file}`)}
-                      alt={member.name}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className={`object-cover ${member.objectPosition ?? "object-top"} transition-transform duration-500 group-hover:scale-103`}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-[#EFF4E8] text-[#2E3D27] font-serif text-4xl font-bold">
-                      {member.name.charAt(0)}
+          {/* Leadership Feature Card (Founder) */}
+          {(() => {
+            const founder = TEAM_MEMBERS[0];
+            const coreTeam = TEAM_MEMBERS.slice(1);
+            return (
+              <div className="flex flex-col gap-5">
+                {founder && (
+                  <article className="bg-white ring-1 ring-[#1F2B1A]/10 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 hover:shadow-sm transition-all group">
+                    <div className="relative w-full sm:w-72 md:w-80 aspect-[4/3] overflow-hidden bg-[#EFF4E8] shrink-0">
+                      {founder.file && (
+                        <Image
+                          src={encodeURI(`${TEAM_BASE}/${founder.file}`)}
+                          alt={founder.name}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, 340px"
+                          className={`object-cover ${founder.objectPosition ?? "object-top"} grayscale-[15%] group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500`}
+                        />
+                      )}
                     </div>
-                  )}
+                    <div className="flex flex-col items-start gap-2.5 py-1">
+                      <span className="px-2.5 py-1 rounded-full bg-[#EFF4E8] text-[#153D26] text-[10px] font-semibold uppercase tracking-wider">
+                        {founder.role}
+                      </span>
+                      <h3 className="font-sans font-medium text-2xl text-[#151D1A] tracking-tight">
+                        {founder.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-light text-[#5C6B55] leading-relaxed max-w-2xl">
+                        SBI Youth for India Fellow placed with Barefoot College Tilonia and founder of GRAM Association (2019), leading decentralized water sovereignty and rural institutional stewardship across India.
+                      </p>
+                    </div>
+                  </article>
+                )}
+
+                {/* Balanced 3x2 Core Team Directory Grid with Large Portraits */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {coreTeam.map((member) => (
+                    <article
+                      key={member.name}
+                      className="flex flex-col p-3.5 bg-white ring-1 ring-[#1F2B1A]/10 hover:ring-[#153D26]/30 hover:shadow-md transition-all duration-300 group"
+                    >
+                      <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#EFF4E8]">
+                        {member.file ? (
+                          <Image
+                            src={encodeURI(`${TEAM_BASE}/${member.file}`)}
+                            alt={member.name}
+                            fill
+                            unoptimized
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className={`object-cover ${member.objectPosition ?? "object-top"} grayscale-[15%] group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500`}
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-[#EFF4E8] text-[#153D26] font-sans text-4xl font-medium">
+                            {member.name.charAt(0)}
+                          </div>
+                        )}
+                      </div>
+                      <div className="px-1.5 pt-3.5 pb-1 flex flex-col gap-1">
+                        <h3 className="font-sans font-medium text-lg text-[#151D1A] leading-snug">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs font-light text-[#5C6B55] leading-relaxed">
+                          {member.role}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-                <div className="flex flex-col gap-1 px-0.5">
-                  <h3 className="font-serif font-semibold text-lg text-[#1F2B1A] leading-snug">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs text-[#5C6B55] leading-relaxed">
-                    {member.role}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -544,7 +359,7 @@ export default function AboutUsPage() {
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#6C7D51]">
                 Our Advisors
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F2B1A] tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-4xl font-light text-[#1F2B1A] tracking-[-0.02em]">
                 Guiding Voices &amp; Mentors
               </h2>
             </div>
@@ -556,7 +371,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {ADVISORS.map((advisor) => (
               <article key={advisor.name} className="flex flex-col gap-3.5 group">
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/8">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#EFF4E8] ring-1 ring-[#1F2B1A]/8">
                   <Image
                     src={encodeURI(`${ADVISOR_BASE}/${advisor.file}`)}
                     alt={advisor.name}
@@ -567,7 +382,7 @@ export default function AboutUsPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1 px-0.5">
-                  <h3 className="font-serif font-semibold text-lg text-[#1F2B1A] leading-snug">
+                  <h3 className="font-sans font-medium text-lg text-[#1F2B1A] leading-snug">
                     {advisor.name}
                   </h3>
                   <p className="text-xs text-[#5C6B55] leading-relaxed">
@@ -583,7 +398,7 @@ export default function AboutUsPage() {
       {/* ============================================================ */}
       {/* 6. COMPLETE STANDARD FOOTER (Matching Homepage)              */}
       {/* ============================================================ */}
-      <footer className="w-full bg-[#1F2B1A] text-white py-12 px-6 sm:px-10 md:px-14 border-t border-white/10 mt-auto">
+      <footer className="w-full bg-[#153D26] text-white py-12 px-6 sm:px-10 md:px-14 border-t border-white/10 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-white/10 pb-8">
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
             <Image

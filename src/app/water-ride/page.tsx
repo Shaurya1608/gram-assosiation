@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import SiteNavbar from "@/components/SiteNavbar";
 
 // Dynamic import for Leaflet map (client-only)
 const WaterRideLeafletMap = dynamic(
@@ -22,19 +23,7 @@ const WaterRideLeafletMap = dynamic(
 );
 
 export default function WaterRidePage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   const scrollToSection = (id: string) => {
-    setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -43,194 +32,7 @@ export default function WaterRidePage() {
 
   return (
     <div className="w-full min-h-screen bg-[#F8FAF6] text-[#1B2418] flex flex-col antialiased selection:bg-[#A9B689]/30 selection:text-[#1F2B1A]">
-      {/* ============================================================ */}
-      {/* 1. FULL SITE STANDARD NAVBAR (Persistent & Glassmorphic)     */}
-      {/* ============================================================ */}
-      <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-          isScrolled
-            ? "bg-[#F8FAF6]/95 backdrop-blur-md border-[#1F2B1A]/12 shadow-xs py-2.5 sm:py-3"
-            : "bg-[#F8FAF6]/90 backdrop-blur-sm border-[#1F2B1A]/8 py-3.5 sm:py-4"
-        } px-4 sm:px-8 md:px-12 lg:px-16`}
-      >
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-4">
-          {/* Left Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-xs sm:text-[13px] font-medium tracking-wide">
-            <Link
-              href="/"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Home
-            </Link>
-            <Link
-              href="/about-us"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              About
-            </Link>
-            <Link
-              href="/#focus-areas"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Focus Areas
-            </Link>
-            <Link
-              href="/programs"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Programs
-            </Link>
-            <Link
-              href="/#impact"
-              className="text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Impact
-            </Link>
-
-            {/* Active Current Page Indicator */}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF4E8] text-[#1F2B1A] font-bold text-xs border border-[#A9B689]/60 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#526639] animate-pulse" />
-              <span>Water Ride</span>
-            </span>
-          </nav>
-
-          {/* Center: Brand Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group cursor-pointer transition-transform hover:scale-102"
-          >
-            <Image
-              src="/images/gram-logo.png"
-              alt="GRAM Association"
-              width={140}
-              height={46}
-              priority
-              className="h-7 sm:h-8 md:h-9 w-auto object-contain transition-all duration-300"
-            />
-          </Link>
-
-          {/* Right Navigation & Actions (Desktop) */}
-          <div className="hidden lg:flex items-center gap-3.5 xl:gap-5">
-            <button
-              onClick={() => scrollToSection("interactive-map")}
-              className="text-xs sm:text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Interactive Map
-            </button>
-            <button
-              onClick={() => scrollToSection("field-journal")}
-              className="text-xs sm:text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Field Journal
-            </button>
-            <Link
-              href="/#contact"
-              className="text-xs sm:text-[13px] font-medium text-[#5C6B55] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/#contact"
-              className="rounded-full px-4.5 py-1.5 sm:px-5 sm:py-2 text-[11px] font-bold tracking-wider uppercase shadow-2xs hover:shadow-xs transition-all duration-200 hover:scale-102 active:scale-98 cursor-pointer bg-[#2E3D27] hover:bg-[#1F2B1A] text-[#F8FAF6] border border-[#829461]/30 ml-1"
-            >
-              Get In Touch
-            </Link>
-          </div>
-
-          {/* Mobile Actions & Hamburger */}
-          <div className="lg:hidden flex items-center gap-2">
-            <button
-              onClick={() => scrollToSection("interactive-map")}
-              className="px-3 py-1 rounded-full bg-[#EFF4E8] text-[#2E3D27] text-[11px] font-semibold border border-[#A9B689]/40 cursor-pointer"
-            >
-              Map
-            </button>
-            <Link
-              href="/#contact"
-              className="rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase bg-[#2E3D27] text-white"
-            >
-              Contact
-            </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-8 h-8 rounded-full border border-[#1F2B1A]/20 bg-[#EFF4E8] text-[#1F2B1A] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-16 left-3 right-3 z-50 p-5 rounded-2xl bg-[#1F2B1A] text-white shadow-2xl border border-white/15 flex flex-col gap-3 text-center">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-semibold py-1.5 text-white/90 hover:text-white"
-          >
-            Home
-          </Link>
-          <Link
-            href="/#about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            About & Vision
-          </Link>
-          <Link
-            href="/#focus-areas"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Our Focus Areas
-          </Link>
-          <Link
-            href="/#programs"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Key Programs
-          </Link>
-          <Link
-            href="/#impact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-          >
-            Lasting Impact
-          </Link>
-          <div className="pt-2 border-t border-white/10 flex flex-col gap-2">
-            <button
-              onClick={() => scrollToSection("interactive-map")}
-              className="text-sm font-bold py-1.5 text-[#A9B689] hover:text-white"
-            >
-              Interactive Highway Map
-            </button>
-            <button
-              onClick={() => scrollToSection("field-journal")}
-              className="text-sm font-medium py-1.5 text-white/80 hover:text-white"
-            >
-              Field Journal & Discoveries
-            </button>
-            <Link
-              href="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 py-2 rounded-full bg-[#A9B689] text-[#1F2B1A] font-bold text-xs uppercase tracking-wider"
-            >
-              Get In Touch
-            </Link>
-          </div>
-        </div>
-      )}
+      <SiteNavbar activePage="water-ride" />
 
       {/* ============================================================ */}
       {/* 2. SPACIOUS EDITORIAL HERO SECTION                           */}
@@ -247,9 +49,9 @@ export default function WaterRidePage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#526639] animate-pulse" />
                 <span>National Ecological Expedition</span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-[#1F2B1A] leading-[1.12]">
+              <h1 className="font-sans text-3xl sm:text-5xl lg:text-[3.4rem] font-light tracking-[-0.025em] text-[#1F2B1A] leading-[1.12]">
                 7,200 KM Across India’s{" "}
-                <span className="italic font-normal text-[#526639]">
+                <span className="font-normal text-[#526639]">
                   Living Water Wisdom
                 </span>
               </h1>
@@ -262,7 +64,7 @@ export default function WaterRidePage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => scrollToSection("interactive-map")}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E3D27] hover:bg-[#1F2B1A] text-[#F8FAF6] text-xs font-bold tracking-wider uppercase transition-all shadow-sm hover:scale-102 active:scale-98 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#153D26] hover:bg-[#1F2B1A] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-xs hover:scale-102 active:scale-98 cursor-pointer"
                 >
                   <span>Explore Route Cockpit</span>
                   <span>↓</span>
@@ -372,7 +174,7 @@ export default function WaterRidePage() {
             <span className="w-1.5 h-1.5 rounded-full bg-[#526639]" />
             <span>Full Interactive Navigation System</span>
           </div>
-          <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-[#1F2B1A] tracking-tight">
+          <h2 className="font-sans font-light text-2xl sm:text-3xl lg:text-4xl text-[#1F2B1A] tracking-[-0.02em]">
             Expedition Route Navigator & Highway Telemetry
           </h2>
           <p className="text-xs sm:text-sm text-[#5C6B55] max-w-2xl leading-relaxed">
@@ -403,7 +205,7 @@ export default function WaterRidePage() {
               <span className="w-2 h-2 rounded-full bg-[#6C7D51]" />
               <span>Field Architectural Learnings</span>
             </div>
-            <h2 className="mt-4 font-serif font-bold text-2xl sm:text-4xl text-[#1F2B1A] tracking-tight">
+            <h2 className="mt-4 font-sans font-light text-2xl sm:text-4xl text-[#1F2B1A] tracking-[-0.02em]">
               Centuries-Old Water Wisdom Discovered on the Road
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#5C6B55] leading-relaxed">
@@ -636,7 +438,7 @@ export default function WaterRidePage() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#A9B689]">
                 Behind The Journey
               </span>
-              <h2 className="font-serif font-bold text-2xl sm:text-4xl text-white mt-1 tracking-tight">
+              <h2 className="font-sans font-light text-2xl sm:text-4xl text-white mt-1 tracking-[-0.02em]">
                 Expedition Rig & Field Methodology
               </h2>
             </div>
@@ -689,7 +491,7 @@ export default function WaterRidePage() {
           <span className="px-3.5 py-1.5 rounded-full bg-white text-[#2E3D27] text-xs font-semibold tracking-wide border border-[#1F2B1A]/10 shadow-2xs">
             Join The Living Water Movement
           </span>
-          <h2 className="font-serif font-bold text-2xl sm:text-4xl text-[#1F2B1A] tracking-tight">
+          <h2 className="font-sans font-light text-2xl sm:text-4xl text-[#1F2B1A] tracking-[-0.02em]">
             Partner With GRAM on Regional Water Revival
           </h2>
           <p className="text-sm sm:text-base text-[#5C6B55] max-w-2xl leading-relaxed">
@@ -698,7 +500,7 @@ export default function WaterRidePage() {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/#contact"
-              className="px-8 py-3.5 rounded-full bg-[#2E3D27] hover:bg-[#1F2B1A] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-md hover:scale-102 active:scale-98 cursor-pointer"
+              className="px-8 py-3.5 rounded-full bg-[#153D26] hover:bg-[#1F2B1A] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-xs hover:scale-102 active:scale-98 cursor-pointer"
             >
               Start a Conversation →
             </Link>
@@ -715,7 +517,7 @@ export default function WaterRidePage() {
       {/* ============================================================ */}
       {/* 8. COMPLETE STANDARD FOOTER (Matching Homepage)              */}
       {/* ============================================================ */}
-      <footer className="w-full bg-[#1F2B1A] text-white py-12 px-6 sm:px-10 md:px-14 border-t border-white/10">
+      <footer className="w-full bg-[#153D26] text-white py-12 px-6 sm:px-10 md:px-14 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-white/10 pb-8">
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
             <Image

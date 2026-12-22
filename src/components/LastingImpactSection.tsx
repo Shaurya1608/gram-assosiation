@@ -105,168 +105,148 @@ export default function LastingImpactSection({
     return () => clearInterval(timer);
   }, [isPaused, selectedStory, handleNext]);
 
+  // Close case study modal on Escape and lock background scroll
+  useEffect(() => {
+    if (!selectedStory) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedStory(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedStory]);
+
+  const activeStory = IMPACT_STORIES[activeIndex];
+
   return (
     <section
       id="impact"
-      className="w-full bg-[#F8FAF6] py-16 sm:py-24 px-4 sm:px-8 md:px-12 border-b border-[#1F2B1A]/10"
+      className="w-full scroll-mt-24 bg-white py-14 sm:py-20 px-4 sm:px-6 lg:px-10 border-b border-[#1F2B1A]/10"
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-10 sm:gap-12">
-        {/* Clean Centered Header */}
-        <div className="flex flex-col items-center text-center max-w-2xl mx-auto gap-3">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF4E8] text-[#2E3D27] text-xs font-semibold tracking-wide border border-[#A9B689]/40">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6C7D51]" />
-            <span>On-The-Ground Case Studies</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#1F2B1A] tracking-tight">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-6 sm:gap-7">
+        {/* Clean Institutional Header Row (Matching WEF Section Header) */}
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-sans font-light text-[#151D1A] tracking-tight">
             Making a Lasting Impact
           </h2>
-          <p className="text-sm sm:text-base text-[#5C6B55] leading-relaxed">
-            Real field interventions documented across Eastern India—where barefoot engineering and democratic Jal Samitis solved long-standing ecological crises.
-          </p>
+
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous case study"
+                className="w-7 h-7 flex items-center justify-center text-[#5C6B55] hover:text-[#153D26] transition-colors cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next case study"
+                className="w-7 h-7 flex items-center justify-center text-[#5C6B55] hover:text-[#153D26] transition-colors cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSelectedStory(activeStory)}
+              className="text-xs sm:text-sm font-medium text-[#151D1A] hover:text-[#153D26] transition-colors cursor-pointer"
+            >
+              View more
+            </button>
+          </div>
         </div>
 
-        {/* Single-Row Unified Carousel */}
+        {/* Sharp 50/50 Institutional Case Study Split */}
         <div
-          className="relative"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onClick={() => setSelectedStory(activeStory)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setSelectedStory(activeStory);
+            }
+          }}
+          className="grid grid-cols-1 lg:grid-cols-2 w-full bg-[#153D26] overflow-hidden cursor-pointer group outline-none focus-visible:ring-2 focus-visible:ring-[#153D26]/60"
         >
-          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#1F2B1A]/10 shadow-sm">
-            <div
-              className="flex transition-transform duration-700 ease-out"
-              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-            >
-              {IMPACT_STORIES.map((story) => (
+          {/* Left 50% Solid Institutional Forest Panel */}
+          <div className="bg-[#153D26] text-white flex flex-col justify-between p-8 sm:p-10 lg:p-14 min-h-[300px] sm:min-h-[360px] lg:h-[470px]">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-[11px] font-medium uppercase tracking-widest text-white/60">
+                {activeStory.title}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-5 mt-auto">
+              <h3
+                key={`impact-title-${activeStory.id}`}
+                className="font-sans font-light text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.3] tracking-[-0.01em] text-white max-w-md group-hover:underline decoration-white/40 underline-offset-4 animate-gram-pillar-enter"
+              >
+                {activeStory.tagline}
+              </h3>
+
+              <div className="flex items-center justify-between gap-4 pt-1">
+                <span className="text-xs sm:text-sm font-light text-white/80">
+                  Case Study · {activeStory.location} · {activeStory.year}
+                </span>
+
                 <div
-                  key={story.id}
-                  className="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-stretch"
+                  className="flex items-center gap-1.5"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  {/* Left Photo Panel */}
-                  <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[470px] bg-[#1F2B1A] overflow-hidden">
-                    <Image
-                      src={story.image}
-                      alt={story.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover object-center"
+                  {IMPACT_STORIES.map((story, idx) => (
+                    <button
+                      key={story.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`View ${story.title}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        activeIndex === idx
+                          ? "w-6 bg-white"
+                          : "w-2 bg-white/30 hover:bg-white/60"
+                      }`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1F2B1A]/75 via-transparent to-[#1F2B1A]/15" />
-
-                    <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-md text-[#1F2B1A] shadow-2xs">
-                        {story.location}
-                      </span>
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-[#A9B689] text-[#1F2B1A] shadow-2xs">
-                        {story.year}
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-5 left-5 right-5">
-                      <p className="text-xs sm:text-sm font-medium text-white/95 drop-shadow-sm">
-                        {story.tagline}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Right Content Panel */}
-                  <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
-                    <div className="flex flex-col gap-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6C7D51]">
-                        Alliances · {story.partners.join(" · ")}
-                      </p>
-
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2B1A] leading-snug tracking-tight">
-                        {story.title}
-                      </h3>
-
-                      <p className="text-sm sm:text-[15px] text-[#5C6B55] leading-[1.7]">
-                        {story.excerpt}
-                      </p>
-                    </div>
-
-                    {/* Hairline Metrics */}
-                    <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#1F2B1A]/10">
-                      {story.metrics.map((m, mIdx) => (
-                        <div key={mIdx}>
-                          <div className="font-serif text-lg sm:text-2xl font-bold text-[#1F2B1A]">
-                            {m.value}
-                          </div>
-                          <div className="text-[11px] text-[#5C6B55] leading-tight mt-0.5">
-                            {m.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                      <button
-                        onClick={() => setSelectedStory(story)}
-                        className="px-5 py-2.5 rounded-full bg-[#2E3D27] hover:bg-[#1F2B1A] text-[#F8FAF6] text-xs font-bold tracking-wider uppercase transition-all cursor-pointer inline-flex items-center gap-2"
-                      >
-                        <span>Read Case Study</span>
-                        <span>↗</span>
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          if (onPartnerClick) {
-                            onPartnerClick(story.title);
-                          } else {
-                            const el = document.getElementById("contact");
-                            if (el) el.scrollIntoView({ behavior: "smooth" });
-                          }
-                        }}
-                        className="text-xs font-semibold text-[#526639] hover:text-[#1F2B1A] transition-colors cursor-pointer"
-                      >
-                        Adopt Similar Hamlet →
-                      </button>
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
 
-          {/* Clean Matched Bottom Controls (Prev Arrow · Indicator Dots · Next Arrow) */}
-          <div className="mt-6 flex items-center justify-center gap-5">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous case study"
-              className="w-10 h-10 rounded-full bg-white hover:bg-[#EFF4E8] text-[#1F2B1A] ring-1 ring-[#1F2B1A]/12 hover:ring-[#526639]/40 flex items-center justify-center transition-all shadow-2xs cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#526639]"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <div className="flex items-center gap-2">
-              {IMPACT_STORIES.map((story, idx) => (
-                <button
-                  key={story.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`View ${story.title}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer outline-none ${
-                    activeIndex === idx
-                      ? "w-8 bg-[#2E3D27]"
-                      : "w-2 bg-[#1F2B1A]/20 hover:bg-[#1F2B1A]/40"
-                  }`}
+          {/* Right 50% Full-Bleed Sharp-Edged Photography */}
+          <div className="relative w-full min-h-[260px] sm:min-h-[340px] lg:h-[470px] bg-[#151D1A] overflow-hidden">
+            {IMPACT_STORIES.map((story, idx) => (
+              <div
+                key={`impact-photo-${story.id}`}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                  activeIndex === idx
+                    ? "opacity-100 z-10"
+                    : "opacity-0 z-0 pointer-events-none"
+                }`}
+              >
+                <Image
+                  src={story.image}
+                  alt={story.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-103"
                 />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next case study"
-              className="w-10 h-10 rounded-full bg-white hover:bg-[#EFF4E8] text-[#1F2B1A] ring-1 ring-[#1F2B1A]/12 hover:ring-[#526639]/40 flex items-center justify-center transition-all shadow-2xs cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#526639]"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+              </div>
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none z-20" />
           </div>
         </div>
       </div>
@@ -275,9 +255,14 @@ export default function LastingImpactSection({
       {/* EDITORIAL CASE STUDY MODAL (Minimal, Non-Techy)          */}
       {/* ======================================================== */}
       {selectedStory && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fade-in">
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setSelectedStory(null)}
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm"
+        >
           <div
-            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#DDE5D4] overflow-hidden flex flex-col max-h-[90vh]"
+            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#DDE5D4] overflow-hidden flex flex-col max-h-[90vh] animate-gram-modal-enter"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -291,7 +276,7 @@ export default function LastingImpactSection({
                     📍 {selectedStory.location}
                   </span>
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2B1A] leading-snug">
+                <h3 className="font-sans font-light text-xl sm:text-2xl text-[#1F2B1A] leading-snug">
                   {selectedStory.title}
                 </h3>
               </div>
@@ -362,7 +347,7 @@ export default function LastingImpactSection({
                     if (el) el.scrollIntoView({ behavior: "smooth" });
                   }
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#2E3D27] hover:bg-[#1F2B1A] text-[#F8FAF6] text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[#153D26] hover:bg-[#1F2B1A] text-white text-xs font-bold tracking-wide transition-all shadow-xs hover:scale-102 active:scale-98 cursor-pointer"
               >
                 Sponsor Similar Hamlet →
               </button>

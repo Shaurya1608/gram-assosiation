@@ -15,12 +15,12 @@
   --stone: #5C6B55;
 
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-serif: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @theme inline {
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-serif: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --color-forest: #1F2B1A;
   --color-canopy: #829461;
   --color-sage: #A9B689;
@@ -90,4 +90,104 @@ body::-webkit-scrollbar-button {
 
 ::-webkit-scrollbar-corner {
   background: transparent !important;
+}
+
+/* ============================================================ */
+/* SUBTLE AMBIENT FLOATING ANIMATIONS FOR COLLAGE ELEMENTS      */
+/* ============================================================ */
+@keyframes gram-float-a {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gram-float-b {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes gram-float-badge {
+  0%, 100% {
+    transform: translateY(-50%) translateY(0px);
+  }
+  50% {
+    transform: translateY(-50%) translateY(-6px);
+  }
+}
+
+.animate-gram-float-a {
+  animation: gram-float-a 6s ease-in-out infinite;
+}
+
+.animate-gram-float-b {
+  animation: gram-float-b 6.8s ease-in-out infinite;
+}
+
+.animate-gram-float-badge {
+  animation: gram-float-badge 5.5s ease-in-out infinite;
+}
+
+@keyframes gram-pillar-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gram-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-gram-pillar-enter {
+  animation: gram-pillar-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gram-modal-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-gram-modal-enter {
+  animation: gram-modal-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gram-progress-fill {
+  transform-origin: left center;
+  animation: gram-progress-fill 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gram-float-a,
+  .animate-gram-float-b,
+  .animate-gram-float-badge,
+  .animate-gram-pillar-enter,
+  .animate-gram-modal-enter,
+  .animate-gram-progress-fill {
+    animation: none !important;
+  }
 }
