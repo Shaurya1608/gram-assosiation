@@ -38,7 +38,7 @@ const TEAM_MEMBERS: {
   },
   {
     name: "Devesh",
-    role: "Associate - Administration & Operations",
+    role: "Admin & Operations",
     file: "Devesh Singh- Associate – Administration & Operations .JPG",
   },
   {
@@ -434,7 +434,7 @@ export default function AboutUsPage() {
 
         <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#EFF4E8]/60 gap-3">
           <p>© 2026 GRAM Association. All Rights Reserved.</p>
-          <p className="italic font-serif">“The soul of India lives in its villages” — Mahatma Gandhi</p>
+          <p className="italic font-serif">“The soul of India lives in its villages” - Mahatma Gandhi</p>
         </div>
       </footer>
     </div>

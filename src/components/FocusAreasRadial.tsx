@@ -255,7 +255,7 @@ export default function FocusAreasRadial({
             <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden bg-white p-1.5 shadow-xl animate-gram-float-a">
               <Image
                 src="/images/focus-areas-family.png"
-                alt="Rural Mother & Child — Heart of GRAM Community Development"
+                alt="Rural Mother & Child - Heart of GRAM Community Development"
                 fill
                 sizes="(max-width: 640px) 176px, 208px"
                 className="object-contain object-center transition-transform duration-500 hover:scale-103"

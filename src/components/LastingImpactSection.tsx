@@ -56,7 +56,7 @@ const IMPACT_STORIES: ImpactStory[] = [
     excerpt:
       "In 2020, amid the acute socio-economic disruptions of the COVID-19 pandemic, GRAM Association partnered with Barefoot College, Tilonia to bring new life to Kherwatikra. Despite heavy monsoon downpours, 38 Munda tribal families faced crippling summer droughts. GRAM revived the centuries-old silted Gudibandh Talab, recharging 40+ dried borewells and securing multi-crop food self-reliance.",
     fullStory: [
-      "Kherwatikra is a peaceful tribal hamlet surrounded by sal and mahua forests, yet its sandy loam topsoil could not hold rainwater due to rampant runoff. The village's ancestral water reservoir, Gudibandh Talab, had fallen into utter disrepair over four decades—choked by dense silt, breached embankments, and incapable of holding water past February.",
+      "Kherwatikra is a peaceful tribal hamlet surrounded by sal and mahua forests, yet its sandy loam topsoil could not hold rainwater due to rampant runoff. The village's ancestral water reservoir, Gudibandh Talab, had fallen into utter disrepair over four decades, choked by dense silt, breached embankments, and incapable of holding water past February.",
       "Mobilizing village youth who had returned home during the 2020 lockdowns, GRAM led a community excavation effort. Over 18,000 cubic meters of fertile silt were desilted and spread across 60 acres of barren farmland as natural fertilizer. Earthen bunds were reinforced with vetiver grass, and spillways were re-engineered with local stone.",
       "Today, Gudibandh Talab holds water through peak May heat. Over 40 agricultural borewells across a 3-kilometer radius have seen water tables rise by 12 to 18 feet, enabling farmers to cultivate mustard, wheat, and seasonal vegetables after the kharif rice harvest.",
     ],
@@ -309,7 +309,7 @@ export default function LastingImpactSection({
                   &ldquo;{selectedStory.quote.text}&rdquo;
                 </p>
                 <div className="mt-3 text-xs font-semibold text-[#829461]">
-                  — {selectedStory.quote.author},{" "}
+                  - {selectedStory.quote.author},{" "}
                   <span className="text-[#5C6B55] font-normal">
                     {selectedStory.quote.role}
                   </span>

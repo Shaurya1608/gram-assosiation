@@ -117,7 +117,7 @@ const PROGRAMS: ProgramItem[] = [
     summary:
       "In March 2021, GRAM Association partnered with IIM Ranchi to host Shodhyatra 2.0, a hands-on rural immersion journey.",
     details:
-      "Bringing management students directly into rural villages, Shodhyatra 2.0 fostered mutual learning between grassroots innovators, local farmers, and future policy leaders—documenting traditional ecological knowledge and community-led enterprises.",
+      "Bringing management students directly into rural villages, Shodhyatra 2.0 fostered mutual learning between grassroots innovators, local farmers, and future policy leaders, documenting traditional ecological knowledge and community-led enterprises.",
     impact: "University–Village Knowledge Exchange",
     image: encodeURI(`${PROG_BASE}/9. Sodhyatra/171818783_817058088932443_6275411626574410706_n.jpg`),
   },
@@ -143,7 +143,7 @@ const PROGRAMS: ProgramItem[] = [
     summary:
       "Training tribal women's Self-Help Groups with heat-press machinery to produce biodegradable Sal leaf dinnerware and build collective income.",
     details:
-      "In collaboration with IIM UBA and local SHG federations, GRAM equipped forest-fringe women collectives with semi-automated leaf-press machines, quality training, and market linkages—turning seasonal leaf gathering into dignified year-round micro-enterprises.",
+      "In collaboration with IIM UBA and local SHG federations, GRAM equipped forest-fringe women collectives with semi-automated leaf-press machines, quality training, and market linkages, turning seasonal leaf gathering into dignified year-round micro-enterprises.",
     impact: "3x Household Income Growth for Women SHGs",
     image: "/images/programs/leafplate.jpg",
   },
@@ -169,7 +169,7 @@ const PROGRAMS: ProgramItem[] = [
     summary:
       "Strengthening smallholder farmer collectives through cluster leadership, NABARD linkages, and fair-market aggregation.",
     details:
-      "Supporting farmer cluster leaders with institutional governance, input aggregation, and direct market access, GRAM helps smallholders move from distress selling to collective bargaining—earning recognition from NABARD for grassroots FPO leadership.",
+      "Supporting farmer cluster leaders with institutional governance, input aggregation, and direct market access, GRAM helps smallholders move from distress selling to collective bargaining, earning recognition from NABARD for grassroots FPO leadership.",
     impact: "NABARD-Recognized Farmer Collectives",
     image: encodeURI(`${PROG_BASE}/12. FPO/FPC felicitated by chairman NABARD.jpeg`),
   },
@@ -405,7 +405,7 @@ export default function ProgramsPage() {
 
         <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#EFF4E8]/60 gap-3">
           <p>© 2026 GRAM Association. All Rights Reserved.</p>
-          <p className="italic font-serif">“The soul of India lives in its villages” — Mahatma Gandhi</p>
+          <p className="italic font-serif">“The soul of India lives in its villages” - Mahatma Gandhi</p>
         </div>
       </footer>
     </div>

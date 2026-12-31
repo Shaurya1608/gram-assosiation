@@ -277,7 +277,7 @@ export default function WaterRideInteractiveMap() {
             The Water Ride Expedition Map
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#5C6B55] leading-relaxed font-normal">
-            A continuous road navigation across 9 Indian states. The vehicle tracks actual highway curves, turns, and ghat passes—surveying centuries-old stepwells, rural aquifers, and living grassroots wisdom.
+            A continuous road navigation across 9 Indian states. The vehicle tracks actual highway curves, turns, and ghat passes, surveying centuries-old stepwells, rural aquifers, and living grassroots wisdom.
           </p>
         </div>
 

@@ -21,12 +21,22 @@ export default function SiteNavbar({
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+    const updateScroll = () => {
+      rafId = null;
       setIsScrolled(window.scrollY > 50);
     };
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateScroll);
+      }
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -86,7 +96,7 @@ export default function SiteNavbar({
         } z-50 w-full pointer-events-none transition-all duration-300`}
       >
         <div
-          className={`pointer-events-auto flex items-center justify-between gap-4 transition-all duration-300 ease-out ${
+          className={`pointer-events-auto transform-gpu flex items-center justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             showFloatingPill
               ? "max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(20,40,25,0.12)] ring-1 ring-[#1F2B1A]/10 py-1.5 pl-4 sm:pl-6 pr-1.5"
               : "relative w-full bg-white border-b border-[#1F2B1A]/10 py-3 px-4 sm:px-8 lg:px-10"

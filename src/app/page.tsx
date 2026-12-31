@@ -8,6 +8,9 @@ import LastingImpactSection from "@/components/LastingImpactSection";
 import LinkedInFeedSection from "@/components/LinkedInFeedSection";
 import SiteNavbar from "@/components/SiteNavbar";
 
+// Plays once per browser page load / refresh; skips during client-side route changes
+let hasPlayedPreloaderInMemory = false;
+
 // ============================================================
 // GRAM PILL HERO - WEBSITE LOADING SCREEN PRELOADER
 // ============================================================
@@ -18,8 +21,13 @@ function GramPillLoader({
   onComplete: () => void;
   onSkip: () => void;
 }) {
-  const [progress, setProgress] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
+  const grRef = useRef<HTMLSpanElement | null>(null);
+  const amRef = useRef<HTMLSpanElement | null>(null);
+  const pillRef = useRef<HTMLDivElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const percentRef = useRef<HTMLSpanElement | null>(null);
   const onCompleteRef = useRef(onComplete);
   const onSkipRef = useRef(onSkip);
   onCompleteRef.current = onComplete;
@@ -29,12 +37,12 @@ function GramPillLoader({
     setIsLeaving(true);
     setTimeout(() => {
       onSkipRef.current();
-    }, 400);
+    }, 450);
   }, []);
 
   useEffect(() => {
     let startTime: number | null = null;
-    const duration = 1250; // Crisp, smooth 1.25s load
+    const duration = 1200; // Crisp 60fps ref-driven load (zero React re-renders per frame)
     let rafId: number;
     let timer1: NodeJS.Timeout | null = null;
     let timer2: NodeJS.Timeout | null = null;
@@ -44,7 +52,38 @@ function GramPillLoader({
       if (!startTime) startTime = now;
       const elapsed = now - startTime;
       const p = Math.min(1, elapsed / duration);
-      setProgress(p);
+
+      // Vertical draw-in (0..14%), then smooth cubic ease-out horizontal expansion (14%..100%)
+      const clipY = p <= 0.14 ? 50 * (1 - p / 0.14) : 0;
+      const expandT = p <= 0.14 ? 0 : (p - 0.14) / 0.86;
+      const easedExpand = 1 - Math.pow(1 - expandT, 3);
+
+      // Horizontal clip inset from narrow pill (48% each side) to full stadium pill (0%)
+      const clipX = 48 * (1 - easedExpand);
+      // Slide GR & AM outward on GPU translate3d without layout gap reflow
+      const letterShiftEm = 1.56 * (1 - easedExpand);
+      const overlayOpacity =
+        p <= 0.14 ? 1 : p <= 0.34 ? 1 - (p - 0.14) / 0.2 : 0;
+      const percent = Math.min(100, Math.floor(p * 100));
+
+      if (pillRef.current) {
+        pillRef.current.style.clipPath = `inset(${clipY}% ${clipX}% round 9999px)`;
+      }
+      if (grRef.current) {
+        grRef.current.style.transform = `translate3d(${letterShiftEm}em, 0, 0)`;
+      }
+      if (amRef.current) {
+        amRef.current.style.transform = `translate3d(${-letterShiftEm}em, 0, 0)`;
+      }
+      if (overlayRef.current) {
+        overlayRef.current.style.opacity = `${overlayOpacity}`;
+      }
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${p})`;
+      }
+      if (percentRef.current) {
+        percentRef.current.textContent = `${percent}%`;
+      }
 
       if (p < 1) {
         rafId = requestAnimationFrame(tick);
@@ -55,7 +94,7 @@ function GramPillLoader({
           timer2 = setTimeout(() => {
             onCompleteRef.current();
           }, 550);
-        }, 180);
+        }, 160);
       }
     };
 
@@ -65,53 +104,27 @@ function GramPillLoader({
       if (timer1) clearTimeout(timer1);
       if (timer2) clearTimeout(timer2);
     };
-  }, []); // Strictly empty dependency array: runs ONCE, never loops or restarts 3 times!
-
-  // Pill growth math
-  const p = progress;
-  let pillWidthEm = 0.012;
-  if (p <= 0.14) {
-    pillWidthEm = 0.012;
-  } else if (p <= 0.30) {
-    const seg = (p - 0.14) / 0.16;
-    pillWidthEm = 0.012 + (0.16 - 0.012) * Math.pow(seg, 1.4);
-  } else if (p <= 0.58) {
-    const seg = (p - 0.30) / 0.28;
-    pillWidthEm = 0.16 + (1.81 - 0.16) * Math.pow(seg, 1.2);
-  } else {
-    const seg = (p - 0.58) / 0.42;
-    pillWidthEm = 1.81 + (3.62 - 1.81) * Math.pow(seg, 0.9);
-  }
-
-  // Pill vertical draw clip-path (0 to 14%)
-  const clipY = p <= 0.14 ? 50 * (1 - p / 0.14) : 0;
-
-  // Grey overlay opacity (1 holding to 14%, fading to 0 by 30%)
-  const overlayOpacity = p <= 0.14 ? 1 : p <= 0.30 ? 1 - (p - 0.14) / 0.16 : 0;
-
-  // Word gap expanding
-  const gapEm =
-    p <= 0.14
-      ? 0.026
-      : p <= 0.58
-      ? 0.026 + (0.05 - 0.026) * ((p - 0.14) / 0.44)
-      : 0.05 + (0.085 - 0.05) * ((p - 0.58) / 0.42);
-
-  const percent = Math.min(100, Math.floor(p * 100));
+  }, []);
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-[#F8FAF6] flex flex-col justify-between items-center transition-transform duration-700 select-none overflow-hidden ${
+      className={`fixed inset-0 z-[9999] bg-[#153D26] text-white flex flex-col justify-between items-center transition-transform duration-600 transform-gpu will-change-transform select-none overflow-hidden ${
         isLeaving ? "-translate-y-full" : "translate-y-0"
       }`}
       style={{
         transitionTimingFunction: "cubic-bezier(0.76, 0, 0.24, 1)",
       }}
     >
-      {/* Top Bar with Logo & Skip */}
-      <div className="w-full px-6 py-4 sm:px-12 flex items-center justify-between">
+      {/* Subtle Radial Forest Depth */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(169,182,137,0.14)_0%,transparent_65%)]"
+        aria-hidden="true"
+      />
+
+      {/* Top Bar with White Brand Logo & Skip Pill */}
+      <div className="relative z-10 w-full px-6 py-5 sm:px-12 flex items-center justify-between">
         <Image
-          src="/images/gram-logo.png"
+          src="/images/gram-logo-white.png"
           alt="GRAM Association"
           width={150}
           height={52}
@@ -120,30 +133,37 @@ function GramPillLoader({
         />
         <button
           onClick={handleSkip}
-          className="px-3.5 py-1.5 rounded-full bg-[#EFF4E8] hover:bg-[#E4ECE0] text-[#1F2B1A] border border-[#1F2B1A]/15 text-xs font-semibold tracking-wider transition-colors cursor-pointer"
+          className="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-[11px] font-medium tracking-wider transition-all cursor-pointer backdrop-blur-sm"
         >
           SKIP →
         </button>
       </div>
 
-      {/* Center Word & Stadium Pill */}
-      <div className="relative flex flex-col items-center justify-center my-auto px-4">
+      {/* Center Word & Expanding Motorcycle Stadium Pill (Zero Layout Reflow) */}
+      <div className="relative z-10 flex flex-col items-center justify-center my-auto px-4">
         <div
-          className="flex items-center justify-center font-extrabold text-[#1F2B1A] tracking-[-0.045em] leading-[0.8]"
+          className="flex items-center justify-center font-sans font-light text-white tracking-[-0.04em] leading-[0.8]"
           style={{
-            fontSize: "min(19.6vh, 13.2vw)",
-            gap: `${gapEm}em`,
+            fontSize: "min(19vh, 13vw)",
+            gap: "0.08em",
           }}
         >
-          <span className="inline-block leading-[0.8] select-none">GR</span>
+          <span
+            ref={grRef}
+            className="inline-block leading-[0.8] select-none will-change-transform"
+            style={{ transform: "translate3d(1.56em, 0, 0)" }}
+          >
+            GR
+          </span>
 
-          {/* Stadium Pill with Image */}
+          {/* Fixed-Bounds Stadium Pill Clipped on GPU */}
           <div
-            className="relative overflow-hidden bg-[#DDE5D4] rounded-full flex-shrink-0 shadow-sm"
+            ref={pillRef}
+            className="relative overflow-hidden bg-[#0E2B1A] ring-1 ring-white/25 rounded-full flex-shrink-0 shadow-2xl will-change-[clip-path]"
             style={{
-              height: "1.81em",
-              width: `${pillWidthEm}em`,
-              clipPath: `inset(${clipY}% 0%)`,
+              height: "1.68em",
+              width: "3.45em",
+              clipPath: "inset(50% 48% round 9999px)",
             }}
           >
             <Image
@@ -154,33 +174,44 @@ function GramPillLoader({
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover object-center pointer-events-none select-none"
             />
-            {/* Hairline overlay */}
+            {/* Institutional Green Reveal Overlay */}
             <div
-              className="absolute inset-0 bg-[#C2CEB7] pointer-events-none"
-              style={{ opacity: overlayOpacity }}
+              ref={overlayRef}
+              className="absolute inset-0 bg-[#153D26] pointer-events-none will-change-[opacity]"
+              style={{ opacity: 1 }}
             />
           </div>
 
-          <span className="inline-block leading-[0.8] select-none">AM</span>
+          <span
+            ref={amRef}
+            className="inline-block leading-[0.8] select-none will-change-transform"
+            style={{ transform: "translate3d(-1.56em, 0, 0)" }}
+          >
+            AM
+          </span>
         </div>
 
-        {/* Minimalist Loading Bar & Counter in Marigold & Terracotta */}
-        <div className="mt-8 sm:mt-10 flex flex-col items-center gap-2.5">
-          <div className="w-40 sm:w-56 h-1.5 bg-[#1F2B1A]/10 rounded-full overflow-hidden">
+        {/* Sleek GPU-Composited Progress Bar & Counter */}
+        <div className="mt-9 sm:mt-11 flex flex-col items-center gap-3">
+          <div className="w-44 sm:w-64 h-[3px] bg-white/15 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#829461] transition-all duration-75 rounded-full shadow-[0_0_10px_rgba(244,166,42,0.6)]"
-              style={{ width: `${percent}%` }}
+              ref={barRef}
+              className="h-full w-full origin-left bg-gradient-to-r from-[#A9B689] to-white rounded-full will-change-transform"
+              style={{ transform: "scaleX(0)" }}
             />
           </div>
-          <span className="text-[11px] font-mono tracking-widest text-[#5C6B55]">
-            HARVESTING THE HEAVEN · <span className="text-[#8A5559] font-bold">{percent}%</span>
+          <span className="text-[11px] font-mono tracking-[0.2em] text-white/65">
+            HARVESTING THE HEAVEN ·{" "}
+            <span ref={percentRef} className="text-[#D4E2C1] font-semibold">
+              0%
+            </span>
           </span>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="w-full px-6 py-4 sm:px-12 flex items-center justify-between text-[11px] text-[#5C6B55] tracking-wider font-medium">
-        <span>THE WATER RIDE EXPEDITION</span>
+      {/* Bottom Institutional Bar */}
+      <div className="relative z-10 w-full px-6 py-5 sm:px-12 border-t border-white/10 flex items-center justify-between text-[10.5px] text-white/60 tracking-[0.18em] font-medium">
+        <span>GRAM ASSOCIATION · EST. 2019</span>
         <span>BUILDING SELF-RELIANT VILLAGES</span>
       </div>
     </div>
@@ -195,11 +226,11 @@ export default function Home() {
   const [heroPaused, setHeroPaused] = useState(false);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
-  // Skip preloader if already played this session or user prefers reduced motion
+  // Play once on initial load or full browser refresh; skip during in-app client navigation
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || sessionStorage.getItem("gram_preloader_done") === "1") {
+    if (reduced || hasPlayedPreloaderInMemory) {
       setShowPreloader(false);
     }
     if ("scrollRestoration" in window.history) {
@@ -209,9 +240,7 @@ export default function Home() {
   }, []);
 
   const handlePreloaderComplete = useCallback(() => {
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("gram_preloader_done", "1");
-    }
+    hasPlayedPreloaderInMemory = true;
     setShowPreloader(false);
   }, []);
 
@@ -224,13 +253,13 @@ export default function Home() {
   // Curated institutional hero slides matching 50/50 WEF-style architectural split
   const heroSlides = [
     {
-      image: "/images/hero/hero-slide-1.jpg",
-      shortTag: "The Water Ride",
-      tag: "National Expedition · 7,200 KM",
+      image: "/images/hero/hero-community-empowerment.jpg",
+      shortTag: "Communities",
+      tag: "Grassroots Stewardship · Est. 2019",
       statement:
         "Empowering rural communities to reclaim water sovereignty and move grassroots India forward together",
-      actionLabel: "Explore The Water Ride",
-      href: "/water-ride",
+      actionLabel: "Explore Programs",
+      href: "/programs",
     },
     {
       image: "/images/hero/hero-slide-2.jpg",
@@ -652,7 +681,7 @@ export default function Home() {
                 Guiding Philosophy
               </span>
               <p className="font-serif italic text-xs sm:text-[13px] text-[#1F2B1A] leading-relaxed">
-                &ldquo;Real, lasting transformation cannot be delivered from above—it must blossom from within through community ownership, traditional wisdom, and dignity.&rdquo;
+                &ldquo;Real, lasting transformation cannot be delivered from above, it must blossom from within through community ownership, traditional wisdom, and dignity.&rdquo;
               </p>
             </blockquote>
 
@@ -905,7 +934,7 @@ export default function Home() {
           {/* Clean Centered Header */}
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-sans font-light text-[#151D1A] tracking-[-0.02em]">
-              Our Core Programs
+              Our Programs
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#5C6B55] font-light leading-relaxed">
               Turning indigenous wisdom into scalable water, ecological, and livelihood resilience across Eastern India.
@@ -1205,7 +1234,7 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#EFF4E8]/60 gap-3">
           <p>© 2026 GRAM Association. All Rights Reserved.</p>
-          <p className="italic font-serif">“The soul of India lives in its villages” — Mahatma Gandhi</p>
+          <p className="italic font-serif">“The soul of India lives in its villages” - Mahatma Gandhi</p>
         </div>
       </footer>
 

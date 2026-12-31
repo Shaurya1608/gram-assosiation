@@ -416,7 +416,7 @@ export default function WaterRidePage() {
                     Sweet Water on Ocean Sands
                   </h4>
                   <p className="text-xs text-[#5C6B55] leading-relaxed mt-2 italic font-serif">
-                    “Digging barely two feet into the white sands between the Gulf of Mannar and Palk Strait yields crystal-clear sweet freshwater—the Ghyben-Herzberg coastal lens.”
+                    “Digging barely two feet into the white sands between the Gulf of Mannar and Palk Strait yields crystal-clear sweet freshwater - the Ghyben-Herzberg coastal lens.”
                   </p>
                 </div>
                 <div className="text-[11px] text-[#2E3D27] font-semibold pt-2 border-t border-[#1F2B1A]/8">
@@ -561,7 +561,7 @@ export default function WaterRidePage() {
 
         <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#EFF4E8]/60 gap-3">
           <p>© 2026 GRAM Association. All Rights Reserved.</p>
-          <p className="italic font-serif">“The soul of India lives in its villages” — Mahatma Gandhi</p>
+          <p className="italic font-serif">“The soul of India lives in its villages” - Mahatma Gandhi</p>
         </div>
       </footer>
     </div>

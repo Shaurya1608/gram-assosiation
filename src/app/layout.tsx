@@ -18,7 +18,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "GRAM Association — Building Self-Reliant India",
+  title: "GRAM Association - Building Self-Reliant India",
   description: "GRAM Association is dedicated to empowering communities through sustainable development, education, healthcare, and clean water initiatives that create lasting change.",
 };
 
